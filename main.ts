@@ -18,6 +18,9 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR
   : "/output";
 
 const raw = readFileSync(join(sourceDir, "POSTS.json"));
+if (raw.length === 0) {
+  throw new Error("POSTS.json is empty, nothing to deliver");
+}
 
 type PostFile = { posts?: unknown };
 const parsed = JSON.parse(raw.toString("utf8")) as PostFile;
